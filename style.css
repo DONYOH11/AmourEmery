@@ -1,0 +1,226 @@
+:root {
+    --primary: #ff4d6d;
+    --dark-red: #590d22;
+    --light-pink: #fff0f3;
+    --gold: #ffb703;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #2b0c14, #590d22);
+    color: var(--light-pink);
+    height: 100vh;
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* GESTION DES PAGES */
+section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.active-section {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 10;
+}
+
+.hidden-section {
+    opacity: 0;
+}
+
+/* PAGE 1 : TEXTE DÉFILANT */
+.scrolling-text-container {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-bottom: 20px;
+    position: absolute;
+    top: 15%;
+}
+
+#introText {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3rem;
+    display: inline-block;
+    padding-left: 100%; 
+    animation: scrollText 10s linear 1 forwards; 
+}
+
+@keyframes scrollText {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* PHOTO */
+.photo-container img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--primary);
+    box-shadow: 0 0 30px var(--primary);
+    transition: transform 0.5s;
+}
+
+/* BOUTONS */
+.btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--primary);
+    transition: all 0.3s;
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn:hover {
+    background: white;
+    color: var(--dark-red);
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px white;
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+.visible-btn {
+    display: block;
+    animation: fadeInBtn 1s ease forwards;
+}
+
+@keyframes fadeInBtn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* PAGE 2 : VIDEO */
+.video-wrapper {
+    width: auto;
+    max-width: 90%;
+    height: auto;
+    max-height: 85vh;
+    border: 3px solid var(--gold);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(255, 183, 3, 0.4);
+    display: flex;
+    background: black;
+    margin-bottom: 20px;
+}
+
+#mainVideo {
+    height: 100%;
+    max-height: 85vh;
+    width: auto;
+    object-fit: contain;
+}
+
+/* PAGE 3 : INPUT */
+.login-box input {
+    padding: 15px;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: white;
+    text-align: center;
+    margin: 20px 0;
+    width: 80%;
+    outline: none;
+}
+.error { color: red; margin-top: 10px; font-weight: bold;}
+
+/* PAGE 4 : POÈME KARAOKE */
+.poem-window {
+    height: 350px; 
+    width: 90%;
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+}
+
+.poem-container {
+    position: absolute;
+    top: 50%; 
+    left: 0;
+    width: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.poem-line {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    height: 70px; 
+    line-height: 70px;
+    transition: all 0.6s ease;
+    opacity: 0.1; 
+    transform: scale(0.8);
+    width: 100%;
+    text-align: center;
+}
+
+.poem-line.active-line {
+    opacity: 1;
+    color: var(--gold);
+    transform: scale(1.2);
+    text-shadow: 0 0 15px rgba(255, 183, 3, 0.6);
+}
+
+/* PAGE 5 : FINAL */
+.final-scene {
+    background: black;
+    overflow: hidden;
+}
+
+.falling-text {
+    position: absolute;
+    color: var(--primary);
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    animation: fall linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .poem-line {
+        font-size: 1.6rem;
+        height: 60px;
+        line-height: 60px;
+    }
+    .poem-window {
+        height: 300px;
+    }
+}

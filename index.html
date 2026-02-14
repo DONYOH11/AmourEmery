@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I love Emery ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <audio id="audioPoem" src="poeme.mp3"></audio>
+    <audio id="audioFinal" src="final.mp3" loop></audio>
+
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <section id="page1" class="active-section">
+        <div class="scrolling-text-container">
+            <h1 id="introText">Bienvenue dans mon univers... ❤️</h1>
+        </div>
+        
+        <div class="photo-container">
+            <img src="photo.jpg" alt="Nous deux" class="main-photo">
+        </div>
+
+        <button id="btnNext1" class="btn hidden">Suivant ➜</button>
+    </section>
+
+    <section id="page2" class="hidden-section">
+        <div class="video-wrapper" id="videoWrapper">
+            <video id="mainVideo">
+                <source src="video.mp4" type="video/mp4">
+                Ton navigateur ne supporte pas la vidéo.
+            </video>
+        </div>
+        <button id="btnSecret" class="btn hidden">Message Secret🔒</button>
+    </section>
+
+    <section id="page3" class="hidden-section">
+        <div class="login-box">
+            <h2>Accès Réservé</h2>
+            <p>Quel est notre code secret ?</p>
+            <input type="text" id="secretInput" placeholder="Tape le code ici...">
+            <button id="btnUnlock" class="btn">Déverrouiller 🔓</button>
+            <p id="errorMsg" class="error hidden">Code incorrect, réessaie mon cœur !</p>
+        </div>
+    </section>
+
+    <section id="page4" class="hidden-section">
+        <div class="poem-window">
+            <div id="poemContainer" class="poem-container">
+                </div>
+        </div>
+        <button id="btnFinal" class="btn hidden">Enfin ✨</button>
+    </section>
+
+    <section id="page5" class="hidden-section final-scene">
+        <div id="finalTextContainer">
+            </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
